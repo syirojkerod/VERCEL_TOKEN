@@ -1,0 +1,19 @@
+{
+    "name": "school-web-app",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "start": "concurrently \"npm run server --prefix backend\" \"npm run client --prefix frontend\"",
+        "dev": "concurrently \"npm run dev --prefix backend\" \"cross-env PORT=3002 npm start --prefix frontend\"",
+        "install:all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+        "server": "npm start --prefix backend",
+        "client": "npm start --prefix frontend",
+        "auto-deploy": "chokidar \"frontend/**/*\" -c \"npm --prefix frontend run deploy\""
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "cross-env": "^10.1.0",
+        "chokidar-cli": "^3.0.0"
+    }
+    
+}
