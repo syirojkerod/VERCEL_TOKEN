@@ -1,19 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getSchoolProfile } from "../hooks/useQueries";
 
-const PendaftaranPage = () => {
+const PendaftaranPage: React.FC = () => {
   const { data: school, isLoading, isError, error } = useQuery({
     queryKey: ["schoolProfile"],
     queryFn: getSchoolProfile,
   });
 
-  const registrationInfo = {
-    tahunAjaran: "2026/2027",
-    periodePendaftaran: "1 Januari 2026 - 31 Maret 2026",
-  };
-
-  const pamphletImage = "/generated/pamflet spmb.jpg";
+  const [pamphletImage] = useState<string>("/generated/pamflet%20spmb.jpg");
 
   const handleImageError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
     e.currentTarget.src = "https://via.placeholder.com/400x600?text=Pamflet+Pendaftaran";
@@ -25,43 +21,46 @@ const PendaftaranPage = () => {
         Informasi Pendaftaran Siswa Baru
       </h1>
 
-      <div className="flex flex-col md:flex-row md:space-x-6 items-start mb-12">
-        <img
-          src={pamphletImage}
-          alt="Pamflet Pendaftaran"
-          onError={handleImageError}
-          className="rounded-lg shadow-md mb-6 md:mb-0 md:w-1/2 object-cover"
-        />
+      <div className="flex flex-col md:flex-row md:space-x-2 items-start mb-12">
+        <div className="md:w-full space-y-4 text-lg">
+          <div className="bg-white p-4 rounded shadow-sm md:flex md:items-start md:space-x-6">
+            <div className="md:flex-1">
+              <h2 className="text-2xl font-semibold text-blue-900">Tahun Ajaran 2026/2027</h2>
 
-        <div className="md:w-1/2 space-y-4 text-lg">
-          <div className="bg-white p-4 rounded shadow-sm">
-            <h2 className="text-2xl font-semibold text-blue-900 text-center">Tahun Ajaran 2026/2027</h2>
+              <div className="mt-4">
+                <p className="font-bold">Periode Pendaftaran:</p>
 
-            <div className="mt-4">
-              <p className="text-center font-bold">Periode Pendaftaran:</p>
+                <div className="mt-3 space-y-4">
+                  <div>
+                    <p className="font-bold">Gelombang 1</p>
+                    <p>2 Februari - 31 Maret 2026</p>
+                  </div>
 
-              <div className="mt-3 space-y-4">
-                <div className="text-center">
-                  <p className="font-bold">Gelombang 1</p>
-                  <p className="text-center">2 Februari - 31 Maret 2026</p>
-                </div>
+                  <div>
+                    <p className="font-bold">Gelombang 2</p>
+                    <p>1 April - 31 Mei 2026</p>
+                  </div>
 
-                <div className="text-center">
-                  <p className="font-bold">Gelombang 2</p>
-                  <p className="text-center">1 April - 31 Mei 2026</p>
-                </div>
-
-                <div className="text-center">
-                  <p className="font-bold">Gelombang 3</p>
-                  <p className="text-center">1 Juni - Kuota Terpenuhi</p>
+                  <div>
+                    <p className="font-bold">Gelombang 3</p>
+                    <p>1 Juni - Kuota Terpenuhi</p>
+                  </div>
                 </div>
               </div>
             </div>
+            <div className="md:w-64 lg:w-72 w-full mb-4">
+                <img
+                  src={pamphletImage}
+                  alt="Pamflet Pendaftaran"
+                  onError={handleImageError}
+                  className="rounded-lg shadow-md w-full object-cover"
+                />
+              </div>
           </div>
 
-          <div>
-            <h2 className="text-2xl font-semibold text-blue-900 mt-6">Persyaratan</h2>
-            <ul className="list-disc list-inside space-y-2 mt-2">
+          <div className="bg-white p-4 rounded shadow-sm">
+            <h2 className="text-2xl font-semibold text-blue-900">Persyaratan</h2>
+            <ul className="list-disc list-inside space-y-2 mt-3">
               <li>Surat Keterangan Lulus ASLI</li>
               <li>Surat Keterangan Nilai Raport ASLI</li>
               <li>Foto Copy Surat Keterangan Lulus 1 Lembar</li>
@@ -76,6 +75,14 @@ const PendaftaranPage = () => {
               <li>Surat Keterangan Tidak Mampu 1 Lembar</li>
               <li>Data Terpadu Kesejahteraan Sosial 1 Lembar</li>
             </ul>
+            <div className="mt-6 text-center">
+              <Link
+                to="/pendaftaran/form"
+                className="inline-block text-2xl font-extrabold text-white bg-green-600 hover:bg-green-700 px-6 py-2 rounded-full"
+              >
+                DAFTAR SEKARANG
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -85,20 +92,21 @@ const PendaftaranPage = () => {
         {isLoading ? (
           <p>Memuat data kontak sekolah...</p>
         ) : isError ? (
+          // @ts-ignore - error may be unknown shape
           <p className="text-red-600">Error memuat data sekolah: {error?.message || "Terjadi kesalahan"}</p>
         ) : school ? (
           <div className="space-y-1">
             <p>
-              <strong>Alamat:</strong> {school.address || "Tidak tersedia"}
+              <strong>Alamat:</strong> {school?.address || "Tidak tersedia"}
             </p>
             <p>
-              <strong>Telepon:</strong> {school.phone || "Tidak tersedia"}
+              <strong>Telepon:</strong> {school?.phone || "Tidak tersedia"}
             </p>
             <p>
-              <strong>Email:</strong> {school.email || "Tidak tersedia"}
+              <strong>Email:</strong> {school?.email || "Tidak tersedia"}
             </p>
             <div className="flex space-x-4 mt-2">
-              {school.instagram && (
+              {school?.instagram && (
                 <a
                   href={school.instagram}
                   target="_blank"
@@ -108,7 +116,7 @@ const PendaftaranPage = () => {
                   Instagram
                 </a>
               )}
-              {school.youtube && (
+              {school?.youtube && (
                 <a
                   href={school.youtube}
                   target="_blank"
