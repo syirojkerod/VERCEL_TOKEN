@@ -49,12 +49,58 @@ const PrestasiPage = () => {
       year: 2026,
       photo: "/generated/juara1dan2.jpg",
     },
+    {
+      id: "6",
+      competitionName: "MUHAMMAD MICHEL SETIAWAN — Tapak Suci National Championship VII, Universitas Muhammadiyah Yogyakarta",
+      ranking: "Juara 2",
+      year: 2025,
+      photo: "/generated/juara1dan2.jpg",
+    },
   ];
 
   const dataToShow = achievements && achievements.length > 0 ? achievements : defaultAchievements;
 
-  const lightboxImages = dataToShow.map((achievement: any) => ({
-    src: typeof achievement.photo === "string" ? achievement.photo : achievement.photo.url,
+  // Tambahkan kolom ekstra yang berisi foto khusus dari build/generated
+  const extraAchievement = {
+    id: "extra-juara1dan2",
+    competitionName: "MICHEL S & ANGELICA\nAL FALAH PENCAK SILAT CHAMPIONSHIP 2",
+    ranking: "Juara 1 & Juara 3",
+    year: 2026,
+    photo: "/generated/juara1dan2.jpg",
+  };
+
+  const itemsToShow = [...dataToShow, extraAchievement];
+
+  const getPhotoSrc = (achievement: any) => {
+    const toSrc = (p: string) => encodeURI(p);
+    if (!achievement) return toSrc("/generated/juara1.jpg");
+    if (achievement.ranking && typeof achievement.ranking === 'string' && achievement.ranking.toLowerCase().includes('mendali')) {
+      return toSrc("/generated/mendali perunggu.jpg");
+    }
+    if (typeof achievement.photo === "string" && achievement.photo.trim() !== "") return toSrc(achievement.photo);
+    if (achievement.photo && typeof achievement.photo.url === "string") return toSrc(achievement.photo.url);
+    return toSrc("/generated/juara1.jpg");
+  };
+
+  const renderCompetitionName = (name: any) => {
+    if (typeof name === 'string' && name.includes('\n')) {
+      return (
+        <h3 className="text-xl font-semibold text-blue-900">
+          {name.split('\n').map((line: string, i: number) => (
+            <span key={i} className="block">
+              {line}
+            </span>
+          ))}
+        </h3>
+      );
+    }
+    return (
+      <h3 className="text-xl font-semibold text-blue-900">{name}</h3>
+    );
+  };
+
+  const lightboxImages = itemsToShow.map((achievement: any) => ({
+    src: getPhotoSrc(achievement),
     title: achievement.competitionName,
   }));
 
@@ -73,27 +119,21 @@ const PrestasiPage = () => {
         Prestasi Sekolah
       </h1>
 
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-        {dataToShow.map((achievement: any, index: number) => (
+      <div className="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+        {itemsToShow.map((achievement: any, index: number) => (
           <div
             key={achievement.id}
             className="bg-white shadow-md rounded-lg overflow-hidden hover:shadow-xl transition cursor-pointer"
             onClick={() => handleImageClick(index)}
           >
             <img
-              src={
-                typeof achievement.photo === "string"
-                  ? achievement.photo
-                  : achievement.photo.url
-              }
+              src={getPhotoSrc(achievement)}
               alt={achievement.competitionName}
               onError={handleAchievementImageError}
               className="h-56 w-full object-cover hover:opacity-80 transition"
             />
             <div className="p-4">
-              <h3 className="text-xl font-semibold text-blue-900">
-                {achievement.competitionName}
-              </h3>
+              {renderCompetitionName(achievement.competitionName)}
               <p className="text-gray-600">{achievement.ranking}</p>
               <p className="text-gray-500 text-sm">Tahun {achievement.year}</p>
             </div>

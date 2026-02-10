@@ -11,6 +11,7 @@ import PrestasiPage from "./pages/PrestasiPage";
 import FasilitasPage from "./pages/FasilitasPage";
 import EkstrakurikulerPage from "./pages/EkstrakurikulerPage";
 import PendaftaranPage from "./pages/PendaftaranPage";
+import PendaftaranFormPage from "./pages/PendaftaranFormPage";
 import BeritaPage from "./pages/BeritaPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import ProgramSekolahPage from "./pages/ProgramSekolahPage";
@@ -34,6 +35,7 @@ function App() {
             <Route path="/fasilitas" element={<FasilitasPage />} />
             <Route path="/ekstrakurikuler" element={<EkstrakurikulerPage />} />
             <Route path="/pendaftaran" element={<PendaftaranPage />} />
+            <Route path="/pendaftaran/form" element={<PendaftaranFormPage />} />
             <Route path="/berita" element={<BeritaPage />} />
             <Route path="/admin" element={<AdminDashboard />} />
           </Routes>

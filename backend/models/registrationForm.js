@@ -1,10 +1,26 @@
 class RegistrationForm {
-  constructor(name, address, parentName, parentPhone, registrationDate) {
+  constructor({
+    name,
+    gender,
+    birthPlace,
+    birthDate,
+    address,
+    schoolOrigin,
+    nis,
+    nisn,
+    contact,
+    submittedAt,
+  }) {
     this.name = name;
+    this.gender = gender;
+    this.birthPlace = birthPlace;
+    this.birthDate = birthDate;
     this.address = address;
-    this.parentName = parentName;
-    this.parentPhone = parentPhone;
-    this.registrationDate = registrationDate;
+    this.schoolOrigin = schoolOrigin;
+    this.nis = nis;
+    this.nisn = nisn;
+    this.contact = contact;
+    this.submittedAt = submittedAt;
   }
 }
 

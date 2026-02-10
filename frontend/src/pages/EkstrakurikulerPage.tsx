@@ -9,34 +9,10 @@ const EkstrakurikulerPage = () => {
 
   const defaultExtracurriculars = [
     {
-      id: "1",
-      name: "Voli",
-      description: "Kegiatan latihan voli untuk meningkatkan kemampuan fisik dan kerjasama tim siswa.",
-      photo: "/generated/voli-activity.dim_600x400.jpg",
-    },
-    {
       id: "2",
       name: "Futsal",
       description: "Ekstrakurikuler futsal membimbing siswa dalam bidang olahraga futsal dengan pelatih profesional.",
       photo: "/generated/Futsal.jpeg",
-    },
-    {
-      id: "3",
-      name: "Sepak Bola",
-      description: "Kegiatan sepak bola untuk mengasah kemampuan olahraga, sportivitas, dan kekompakan siswa.",
-      photo: "/generated/sepak-bola-activity.dim_600x400.jpg",
-    },
-    {
-      id: "4",
-      name: "Seni dan Musik",
-      description: "Tempat bagi siswa untuk menyalurkan bakat dalam seni musik, tari, dan lukis.",
-      photo: "/generated/art-club.dim_600x400.jpg",
-    },
-    {
-      id: "5",
-      name: "Basket",
-      description: "Ekstrakurikuler basket melatih siswa untuk berpikir cepat dan menjaga kedisiplinan diri.",
-      photo: "/generated/basketball-activity.dim_600x400.jpg",
     },
   ];
 

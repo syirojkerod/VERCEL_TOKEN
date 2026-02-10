@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Bars3Icon, XMarkIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { Link, NavLink } from "react-router-dom";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const navigate = useNavigate();
+  
 
   const navItems = [
     { name: "Beranda", path: "/" },
@@ -22,32 +22,37 @@ const Header = () => {
         },
     { name: "Prestasi", path: "/prestasi" },
     { name: "Ekstrakurikuler", path: "/ekstrakurikuler" },
-    { name: "Pendaftaran", path: "/pendaftaran" },
+    { name: "Informasi Pendaftaran", path: "/pendaftaran" },
   ];
 
   return (
-    <header className="bg-blue-900 text-white shadow-md">
+    <header className="sticky top-0 z-40 bg-blue-900 text-white shadow-md">
       <div className="container mx-auto flex items-center justify-between p-4">
         <Link to="/" className="flex items-center space-x-2 text-lg font-bold">
           <img src="/generated/Logo smpmutu.jpg" alt="Logo SMP MUTU" className="h-8 w-8 rounded-full" />
           <span>SMP MUTU</span>
         </Link>
 
-        <nav className="hidden md:flex space-x-4">
+        <nav className="hidden md:flex ml-auto items-center gap-6">
           {navItems.map((item) =>
             item.dropdown ? (
-              <div className="relative group" key={item.name}>
-                <button className="hover:text-yellow-300">{item.name}</button>
-                <div className="absolute hidden group-hover:block bg-white text-black shadow-md rounded-md mt-2 z-50 min-w-max">
-                  {item.dropdown.map((drop) => (
-                    <Link
-                      key={drop.name}
-                      to={drop.path}
-                      className="block px-4 py-2 hover:bg-blue-100 whitespace-nowrap"
-                    >
-                      {drop.name}
-                    </Link>
-                  ))}
+                <div className="relative group" key={item.name}>
+                <button className="hover:text-yellow-300 font-medium py-2 px-2 focus:outline-none" aria-haspopup="true" aria-expanded="false">
+                  {item.name}
+                </button>
+
+                <div className="absolute right-0 hidden group-hover:block peer-hover:block md:group-hover:block md:peer-hover:block bg-white text-black shadow-lg rounded-lg mt-2 z-50 min-w-[220px]">
+                  <div className="p-4 grid grid-cols-1 gap-2">
+                    {item.dropdown.map((drop) => (
+                      <Link
+                        key={drop.name}
+                        to={drop.path}
+                        className="block px-3 py-2 rounded hover:bg-blue-50 whitespace-nowrap text-sm"
+                      >
+                        {drop.name}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
             ) : (
@@ -55,7 +60,7 @@ const Header = () => {
                 key={item.name}
                 to={item.path}
                 className={({ isActive }: { isActive: boolean }) =>
-                  `hover:text-yellow-300 ${isActive ? "text-yellow-300" : ""}`
+                  `hover:text-yellow-300 ${isActive ? "text-yellow-300" : "text-white"} font-medium py-2 px-2`
                 }
               >
                 {item.name}
@@ -64,14 +69,7 @@ const Header = () => {
           )}
         </nav>
 
-        <button
-          onClick={() => navigate("/admin")}
-          className="hidden md:flex items-center space-x-1 text-yellow-300 hover:text-white transition"
-          aria-label="Admin settings"
-        >
-          <Cog6ToothIcon className="h-6 w-6" />
-          <span className="hidden md:block text-sm">Pengaturan</span>
-        </button>
+        
 
         <button
           onClick={() => setMenuOpen(!menuOpen)}
@@ -90,42 +88,36 @@ const Header = () => {
 
       {menuOpen && (
         <div id="mobile-menu" className="md:hidden bg-blue-800 text-white w-full">
-          {navItems.map((item) =>
-            item.dropdown ? (
-              <div key={item.name} className="border-t border-blue-700">
-                <p className="px-4 py-2 font-semibold">{item.name}</p>
-                {item.dropdown.map((drop) => (
+          <div className="px-4 py-3">
+            {navItems.map((item) => (
+              <div key={item.name} className="border-t border-blue-700 py-2">
+                {item.dropdown ? (
+                  <>
+                    <div className="font-semibold px-2">{item.name}</div>
+                    <div className="mt-1 pl-4">
+                      {item.dropdown.map((drop) => (
+                        <Link
+                          key={drop.name}
+                          to={drop.path}
+                          onClick={() => setMenuOpen(false)}
+                          className="block px-2 py-2 rounded hover:bg-blue-700"
+                        >
+                          {drop.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                ) : (
                   <Link
-                    key={drop.name}
-                    to={drop.path}
+                    to={item.path}
                     onClick={() => setMenuOpen(false)}
-                    className="block px-6 py-2 hover:bg-blue-700"
+                    className="block px-2 py-2 rounded hover:bg-blue-700"
                   >
-                    {drop.name}
+                    {item.name}
                   </Link>
-                ))}
+                )}
               </div>
-            ) : (
-              <Link
-                key={item.name}
-                to={item.path}
-                onClick={() => setMenuOpen(false)}
-                className="block px-4 py-2 border-t border-blue-700 hover:bg-blue-700"
-              >
-                {item.name}
-              </Link>
-            )
-          )}
-          <div className="border-t border-blue-700">
-            <button
-              onClick={() => {
-                setMenuOpen(false);
-                navigate('/admin');
-              }}
-              className="w-full text-left px-4 py-2 text-yellow-300 hover:bg-blue-700"
-            >
-              Pengaturan
-            </button>
+            ))}
           </div>
         </div>
       )}
